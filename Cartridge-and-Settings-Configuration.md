@@ -1,3 +1,42 @@
+# PCart Config File
+
+A PCart config file should be named `cartridge.ini` and exist at the top-level of the device filesystem. Below is the expected config layout.
+
+```
+[cartridge]
+name = "cartridge name"     ; Whatever you want to name it
+target = "application.exe"  ; The file or folder you would like it to open on when loaded
+args = ""                   ; Any arguments needed for a command-line launch. Leave blank if none
+type = ""                   ; "music", "video", or "exe" by default. Anything else must be added
+                                 to the list of custom options in the settings menu
+```
+
+## Argument Keywords
+
+You can use the placeholder keywords in the `args =` line of your config files:
+- `$CARTDIR` resolves to the absolute filepath of the cartridge directory. All filepaths in `args` must be absolute paths.
+  - ex: `args = -f "$CARTDIR/path_to/file.rom"`
+- `$HOME` resolves to the absolute filepath of your user home directory on your operating system.
+  - ex: `args = "$HOME/path/to/emulator.exe"`
+
+# PCartLoader Settings.json File
+
+The application launcher settings for PCartLoader are defined by the configuration file present at `~/.local/share/PCartLoader/settings.json` on Linux, and `%LOCALAPPDATA%\Programs\PCartLoader\settings.json` on Windows. This file can be manually edited as demonstrated in the examples below, however the best practice is to use the Settings menu in PCartLoader to make these changes in order to avoid errors.
+
+Below is the current json schema for `settings.json`:
+```
+{
+  "app_links": {
+    "video": "/path/to/video/player",
+    "music": "/path/to/music/player",
+    "custom": {
+    }
+  }
+}
+```
+
+PCartLoader will use the app_links to launch any target whose type is not "exe". All "exe" targets are treated as standalone executables. This is ideal for portable applications or scripts.
+
 # Examples
 
 ## 1. Exe type
