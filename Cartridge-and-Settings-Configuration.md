@@ -136,3 +136,22 @@ target =
 args = --home "$CARTDIR"
 type = es-de
 ```
+
+## 5. Multi-platform Cartridge
+
+For those who want to configure a cartridge to run on both Windows and Linux, you can select the multi-platform option in the Config Editor. This will allow you to create config files with two sections; `[linux]` and `[windows]`. These have the exact same options and rules as the standard single-platform cartridge configs. This feature was added in PCartLoader v1.6.0. 
+
+This is useful if: you have two copies of an application, one built for Linux and another for Windows; or if your target application takes different command-line arguments on Linux vs Windows.
+```
+[linux]
+name = Application
+target = path/to/application.bin
+args = 
+type = exe
+
+[windows]
+name = Application
+target = path/to/application.exe
+args = 
+type = exe
+```
