@@ -1,5 +1,3 @@
-# Usage
-
 By default, PCartLoader is designed to run in the background and automatically load and start cartridges when they are attached to your system. All other options and features can be accessed by right-clicking the system tray icon (the PCartLoader logo in your system tray).
 
 ## Enabling/Disabling Autostart
